@@ -310,6 +310,78 @@ function readNavigationTiming(doc: Document): OnPageReport['performance'] | unde
   }
 }
 
+const BLOCK_BOUNDARY_TAGS = new Set([
+  'ADDRESS',
+  'ARTICLE',
+  'ASIDE',
+  'BLOCKQUOTE',
+  'DD',
+  'DIV',
+  'DL',
+  'DT',
+  'FIGCAPTION',
+  'FIGURE',
+  'FOOTER',
+  'H1',
+  'H2',
+  'H3',
+  'H4',
+  'H5',
+  'H6',
+  'HEADER',
+  'HR',
+  'LI',
+  'MAIN',
+  'NAV',
+  'OL',
+  'P',
+  'PRE',
+  'SECTION',
+  'TABLE',
+  'TD',
+  'TH',
+  'TR',
+  'UL',
+]);
+
+const SKIP_TEXT_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'SVG']);
+
+/**
+ * Extracts text from a DOM subtree like a browser/screenreader does for HTML
+ * block boundaries without hiding `display: none` nodes (unlike `innerText`).
+ * Inserts a space strictly at HTML block boundaries and `<br>`, leaving inline
+ * tags (`<span>`, `<strong>`, `<em>`) untouched so real inline-spacing bugs
+ * (e.g. `<strong>See</strong><span>Fotos</span>`) remain visible and word splits
+ * (e.g. `<strong>Re</strong>launch`) stay intact.
+ */
+function extractReadableText(root: Element): string {
+  const parts: string[] = [];
+  const walk = (node: Node): void => {
+    if (node.nodeType === 3) {
+      if (node.nodeValue) parts.push(node.nodeValue);
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const el = node as Element;
+    const tag = el.tagName.toUpperCase();
+    if (SKIP_TEXT_TAGS.has(tag)) return;
+    if (tag === 'BR') {
+      parts.push(' ');
+      return;
+    }
+    const isBlock = BLOCK_BOUNDARY_TAGS.has(tag);
+    if (isBlock) parts.push(' ');
+    for (let child = el.firstChild; child; child = child.nextSibling) {
+      walk(child);
+    }
+    if (isBlock) parts.push(' ');
+  };
+  for (let child = root.firstChild; child; child = child.nextSibling) {
+    walk(child);
+  }
+  return parts.join('').replace(/\s+/g, ' ').trim();
+}
+
 /**
  * Pure DOM extraction function usable both in browser tabs (via executeScript)
  * and in unit tests with jsdom. Keep free of runtime imports from @fw-url-lookup/core.
@@ -372,7 +444,7 @@ export function extractOnPageFromDocument(
   for (let i = 0; i < headingEls.length; i++) {
     const el = headingEls[i];
     const level = Number(el.tagName.slice(1)) as HeadingNode['level'];
-    const text = el.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    const text = extractReadableText(el);
     if (text) headings.push({ level, text, domIndex: i });
   }
   const h1Count = headings.filter((h) => h.level === 1).length;
@@ -471,7 +543,7 @@ export function extractOnPageFromDocument(
     const rel = (a.getAttribute('rel') ?? '').toLowerCase();
     const isNofollow = /\bnofollow\b/.test(rel);
     const anchorText =
-      a.textContent?.replace(/\s+/g, ' ').trim() ||
+      extractReadableText(a) ||
       a.getAttribute('aria-label')?.trim() ||
       a.querySelector('img[alt]')?.getAttribute('alt')?.trim() ||
       '';

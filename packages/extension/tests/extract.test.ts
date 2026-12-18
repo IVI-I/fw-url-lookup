@@ -181,4 +181,33 @@ describe('extractOnPageFromDocument', () => {
       raw: '3; url=/neu/',
     });
   });
+
+  it('separates block boundaries inside anchors/headings while preserving inline semantics and hidden menu text', () => {
+    document.documentElement.innerHTML = `
+      <head><title>Anchor Semantics</title></head>
+      <body>
+        <h1>Line One<br>Line Two</h1>
+        <a href="/see/"><strong>See</strong><span>Fotos &amp; Abenteuer</span></a>
+        <a href="/relaunch/"><strong>Re</strong>launch</a>
+        <a href="/build/"><h3>FW URL Lookup</h3><p>Chrome MV3 Side Panel</p><ul><li>GTM-Check</li><li>Ads-Check</li></ul></a>
+        <div style="display: none"><a href="/mobile-menu/">Verstecktes Menü</a></div>
+      </body>
+    `;
+
+    const report = extractOnPageFromDocument(document, 'https://website.example/');
+    expect(report.headings[0].text).toBe('Line One Line Two');
+
+    const byHref = Object.fromEntries(report.linkItems.map((l) => [l.href, l]));
+    // Inline tags without space stay glued so real inline-spacing bugs stay detectable
+    expect(byHref['https://website.example/see/'].text).toBe('SeeFotos & Abenteuer');
+    // Inline word splits are never torn apart
+    expect(byHref['https://website.example/relaunch/'].text).toBe('Relaunch');
+    // Minified block children inside a card link get clean word boundaries
+    expect(byHref['https://website.example/build/'].text).toBe(
+      'FW URL Lookup Chrome MV3 Side Panel GTM-Check Ads-Check',
+    );
+    // Hidden mobile-menu link still keeps its anchor text (unlike innerText)
+    expect(byHref['https://website.example/mobile-menu/'].text).toBe('Verstecktes Menü');
+    expect(byHref['https://website.example/mobile-menu/'].hidden).toBe(true);
+  });
 });
