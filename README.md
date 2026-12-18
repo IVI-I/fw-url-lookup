@@ -4,6 +4,10 @@ A Manifest V3 Chrome Side Panel extension for technical marketers, SEOs, and web
 
 > **UI Language:** Automatically adapts to your browser language (**English** / **German**), with a manual language toggle (`Auto (Browser)` / `Deutsch` / `English`) in **Setup**.
 
+![FW URL Lookup Demo — On-Page Summary, Link Search & Click-to-Scroll Highlight, AI Crawler Check, Reverse URL Context, and 301 Move Simulation](docs/demo.gif)
+
+*Walkthrough: On-page Summary → live link search & click-to-scroll highlight → RFC 9309 `robots.txt` Search & AI crawler check → Reverse URL dependencies (`Context`) → 301 move simulation & redirect rule generator (`Move`).*
+
 ---
 
 ## Why This Exists
