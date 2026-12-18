@@ -1,0 +1,20 @@
+{
+  "name": "fw-url-lookup",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome Side Panel extension for On-Page SEO checks, reverse URL dependencies (GSC, Ads, GTM, Sitemap) and URL move/delete simulation.",
+  "author": {
+    "name": "Matthias Huber",
+    "url": "https://matthiashuber.com"
+  },
+  "homepage": "https://matthiashuber.com",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm --workspace=packages/core run test && npm --workspace=packages/extension run test",
+    "typecheck": "npm --workspace=packages/core run typecheck && npm --workspace=packages/extension run typecheck",
+    "build": "npm --workspace=packages/core run build && npm --workspace=packages/extension run build"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+*.token
+*.log
+BUILD-LOG.md
+fw-url-lookup-projects.json
+*.zip
+.DS_Store
+Thumbs.db
