@@ -123,9 +123,10 @@ npm test           # Run Vitest suites (core + extension jsdom extraction tests)
 
 ---
 
-## Author
+## Author & Write-up
 
-Built by [Matthias Huber](https://matthiashuber.com/) ([flipworks](https://flipworks.de/)).
+Built by [Matthias Huber](https://matthiashuber.com/) ([flipworks](https://flipworks.de/)).  
+Background & architecture write-up (German): [matthiashuber.com/build/fw-url-lookup](https://matthiashuber.com/build/fw-url-lookup/).
 
 ## Privacy & License
 
