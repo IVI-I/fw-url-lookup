@@ -2,6 +2,8 @@
 
 A Manifest V3 Chrome Side Panel extension for technical marketers, SEOs, and web developers. It combines daily **On-Page SEO & Tracking inspection**, **Reverse URL Lookup** (Search Console, Google Ads, GTM rules, Sitemaps), and **URL Move / Delete simulation** with ready-to-copy redirect rules—without injecting persistent content scripts into tabs.
 
+**[Install from the Chrome Web Store →](https://chromewebstore.google.com/detail/fw-url-lookup/pnfcehhfcjfbejapdebkekobgnfimglo)**
+
 > **UI Language:** Automatically adapts to your browser language (**English** / **German**), with a manual language toggle (`Auto (Browser)` / `Deutsch` / `English`) in **Setup**.
 
 ![FW URL Lookup Demo — On-Page Summary, Link Search & Click-to-Scroll Highlight, AI Crawler Check, Reverse URL Context, and 301 Move Simulation](docs/demo.gif)
@@ -45,11 +47,11 @@ Standard SEO extensions show what is *on* a page (title, headings, canonical, sc
 
 ## Quickstart
 
-### Prerequisites
-- Node.js 20+ and npm
-- Google Chrome / Chromium (Manifest V3 with Side Panel support)
+### Option 1: Install from Chrome Web Store (Recommended)
+1. Install **[FW URL Lookup on the Chrome Web Store](https://chromewebstore.google.com/detail/fw-url-lookup/pnfcehhfcjfbejapdebkekobgnfimglo)**.
+2. Pin **FW URL Lookup** to your Chrome toolbar and click the icon to open the Side Panel.
 
-### Build & Load Locally
+### Option 2: Build & Load Locally (Node.js 20+)
 
 ```bash
 npm install
@@ -63,9 +65,9 @@ npm run build
 
 ### Try the Built-in Demo (< 1 minute)
 No backend or API keys are required to test the full Reverse Lookup & Move Simulation workflow:
-1. Open the **Setup** tab in the Side Panel and click **„Demo starten (Umzug testen)“**.
-2. Inspect `website.example/service/` in **Kontext** and simulate moving `/service/` to `/werkstatt/` in **Umzug** to see `breaks`, `collides`, `detour`, `review`, and `at_risk` findings plus the generated redirect rule and Markdown checklist.
-3. Click **„Beenden“** in the demo banner to return to your live browser tab (or drag & drop your own exported GTM JSON under **Kontext**).
+1. Open the **Setup** tab in the Side Panel and click **Start demo (test URL move)** (`Demo starten`).
+2. Inspect `website.example/service/` in **Context** and simulate moving `/service/` to `/werkstatt/` in **Move** to see `breaks`, `collides`, `detour`, `review`, and `at_risk` findings plus the generated redirect rule and Markdown checklist.
+3. Click **Exit** (`Beenden`) in the demo banner to return to your live browser tab (or drag & drop your own exported GTM JSON under **Context**).
 
 ---
 
