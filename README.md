@@ -1,8 +1,13 @@
 # FW URL Lookup
 
+[![Chrome Web Store Version](https://img.shields.io/chrome-web-store/v/pnfcehhfcjfbejapdebkekobgnfimglo?label=Chrome%20Web%20Store&color=0d4247)](https://chromewebstore.google.com/detail/fw-url-lookup/pnfcehhfcjfbejapdebkekobgnfimglo)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2d6a4f.svg)](LICENSE)
+
 A Manifest V3 Chrome Side Panel extension for technical marketers, SEOs, and web developers. It combines daily **On-Page SEO & Tracking inspection**, **Reverse URL Lookup** (Search Console, Google Ads, GTM rules, Sitemaps), and **URL Move / Delete simulation** with ready-to-copy redirect rules—without injecting persistent content scripts into tabs.
 
-**[Install from the Chrome Web Store →](https://chromewebstore.google.com/detail/fw-url-lookup/pnfcehhfcjfbejapdebkekobgnfimglo)**
+<a href="https://chromewebstore.google.com/detail/fw-url-lookup/pnfcehhfcjfbejapdebkekobgnfimglo">
+  <img src="docs/chrome-web-store-badge.svg" alt="Available in the Chrome Web Store" width="234" height="58" />
+</a>
 
 > **UI Language:** Automatically adapts to your browser language (**English** / **German**), with a manual language toggle (`Auto (Browser)` / `Deutsch` / `English`) in **Setup**.
 
