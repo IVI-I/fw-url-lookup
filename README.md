@@ -5,9 +5,11 @@
 
 A Manifest V3 Chrome Side Panel extension for technical marketers, SEOs, and web developers. It combines daily **On-Page SEO & Tracking inspection**, **Reverse URL Lookup** (Search Console, Google Ads, GTM rules, Sitemaps), and **URL Move / Delete simulation** with ready-to-copy redirect rules—without injecting persistent content scripts into tabs.
 
-<a href="https://chromewebstore.google.com/detail/fw-url-lookup/pnfcehhfcjfbejapdebkekobgnfimglo">
-  <img src="docs/chrome-web-store-badge.svg" alt="Available in the Chrome Web Store" width="234" height="58" />
-</a>
+<p>
+  <a href="https://chromewebstore.google.com/detail/fw-url-lookup/pnfcehhfcjfbejapdebkekobgnfimglo">
+    <img src="docs/chrome-web-store-badge.svg" alt="Available in the Chrome Web Store" width="234" height="58" />
+  </a>
+</p>
 
 > **UI Language:** Automatically adapts to your browser language (**English** / **German**), with a manual language toggle (`Auto (Browser)` / `Deutsch` / `English`) in **Setup**.
 
