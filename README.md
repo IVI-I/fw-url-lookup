@@ -101,7 +101,7 @@ FW URL Lookup is completely backend-agnostic. You can connect any read-only HTTP
 See [docs/BACKEND-API.md](docs/BACKEND-API.md) for the complete JSON contract, authentication headers, and URL normalization rules.
 
 ### Minimal Working Reference Server (Zero Dependencies)
-Want to try the full backend integration locally in 30 seconds or use it as a starting template? A single-file Node.js reference server lives in [`examples/minimal-backend/`](examples/minimal-backend/):
+To test the backend integration locally or use it as a starting template, a single-file Node.js reference server lives in [`examples/minimal-backend/`](examples/minimal-backend/):
 
 ```bash
 BACKEND_TOKEN=my-local-token node examples/minimal-backend/server.mjs

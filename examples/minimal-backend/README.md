@@ -2,7 +2,7 @@
 
 A zero-dependency Node.js reference server (~230 lines, Node 20+ built-ins only) implementing the [`url-lookup/v1`](../../docs/BACKEND-API.md) contract so you can test the full **Context** and **Move** (live target collision) workflow locally—or use it as a starting point for your own SQLite, Postgres, FastAPI, Express, or Cloudflare Worker adapter.
 
-## Run Locally (30 Seconds)
+## Run Locally
 
 ```bash
 BACKEND_TOKEN=my-local-token node examples/minimal-backend/server.mjs

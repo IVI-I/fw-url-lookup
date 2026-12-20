@@ -4,7 +4,7 @@ FW URL Lookup works standalone for On-Page checks and local GTM container import
 
 All GTM rule evaluation and URL move/delete simulation runs **client-side** in `packages/core`. The backend only serves read-only project definitions and pre-indexed URL facts.
 
-> **Runnable Reference Server:** See [`examples/minimal-backend/`](../examples/minimal-backend/) for a complete zero-dependency Node.js implementation (`server.mjs` + editable `data.json`) you can run locally in 30 seconds.
+> **Runnable Reference Server:** See [`examples/minimal-backend/`](../examples/minimal-backend/) for a complete zero-dependency Node.js implementation (`server.mjs` + editable `data.json`) you can run locally.
 
 ---
 
