@@ -1,0 +1,126 @@
+{
+  "updatedAt": "2026-12-20T04:30:00Z",
+  "projects": [
+    {
+      "id": "example-corp",
+      "name": "Example Corp (Local Backend)",
+      "liveHosts": ["example.com", "www.example.com"],
+      "stagingMappings": [
+        {
+          "stagingPrefix": "http://127.0.0.1:4173/",
+          "livePrefix": "https://example.com/"
+        }
+      ],
+      "stripQueryParams": [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_term",
+        "utm_content",
+        "gclid",
+        "wbraid",
+        "gbraid",
+        "fbclid"
+      ],
+      "expectedGtmContainerIds": ["GTM-DEMO123"],
+      "quickLinks": [
+        {
+          "id": "gsc",
+          "label": "Search Console (URL)",
+          "urlTemplate": "https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aexample.com&page=*{rawUrl}"
+        },
+        {
+          "id": "ads",
+          "label": "Google Ads",
+          "urlTemplate": "https://ads.google.com/aw/overview"
+        }
+      ]
+    }
+  ],
+  "contextByProject": {
+    "example-corp": {
+      "gtmFile": null,
+      "urls": {
+        "https://example.com/": {
+          "gsc": {
+            "clicks": 1240,
+            "impressions": 28400,
+            "position": 3.2,
+            "queries": [
+              { "query": "example corp", "clicks": 820, "impressions": 4100, "position": 1.1 },
+              { "query": "example service", "clicks": 210, "impressions": 6900, "position": 4.8 }
+            ]
+          },
+          "ads": {
+            "metrics": [
+              { "key": "ads_clicks", "label": "Ads Clicks (90d)", "value": 310 },
+              { "key": "ads_cost", "label": "Ads Spend (90d)", "value": 485.0, "unit": "€" }
+            ],
+            "items": [
+              {
+                "id": "ads-rsa-home",
+                "title": "Responsive Search Ad · Brand Core",
+                "subtitle": "Campaign \"Search_Brand\" · Final URL /",
+                "state": "active"
+              }
+            ]
+          },
+          "sitemap": {
+            "source": "https://example.com/sitemap.xml"
+          }
+        },
+        "https://example.com/service/": {
+          "gsc": {
+            "clicks": 342,
+            "impressions": 6810,
+            "position": 4.3,
+            "queries": [
+              { "query": "preventive maintenance service", "clicks": 148, "impressions": 2410, "position": 3.8 },
+              { "query": "annual inspection pricing", "clicks": 92, "impressions": 1950, "position": 5.1 }
+            ]
+          },
+          "ads": {
+            "metrics": [
+              { "key": "ads_clicks", "label": "Ads Clicks (90d)", "value": 148 },
+              { "key": "ads_cost", "label": "Ads Spend (90d)", "value": 312.5, "unit": "€" }
+            ],
+            "items": [
+              {
+                "id": "ads-sl-service",
+                "title": "Sitelink \"Inspection & Service\"",
+                "subtitle": "Campaign \"Search_Service\" · Configured sitelink target",
+                "state": "active"
+              },
+              {
+                "id": "ads-pmax-service",
+                "title": "PMax Asset Group \"Maintenance\" (delivered landing page)",
+                "subtitle": "expanded_landing_page_view (90d): 148 clicks · €312.50 spend",
+                "state": "active"
+              }
+            ]
+          },
+          "sitemap": {
+            "source": "https://example.com/sitemap.xml"
+          }
+        },
+        "https://example.com/werkstatt/": {
+          "gsc": {
+            "clicks": 19,
+            "impressions": 420,
+            "position": 11.8,
+            "queries": [
+              { "query": "workshop turnaround time", "clicks": 11, "impressions": 180, "position": 9.4 }
+            ]
+          },
+          "ads": {
+            "metrics": [],
+            "items": []
+          },
+          "sitemap": {
+            "source": "https://example.com/sitemap.xml"
+          }
+        }
+      }
+    }
+  }
+}

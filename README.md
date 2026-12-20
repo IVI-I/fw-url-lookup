@@ -98,7 +98,16 @@ FW URL Lookup is completely backend-agnostic. You can connect any read-only HTTP
 - `GET /url-lookup/v1/projects`
 - `GET /url-lookup/v1/context?url=<encoded-url>`
 
-See [docs/BACKEND-API.md](docs/BACKEND-API.md) for the complete OpenAPI-style JSON schema, authentication headers, URL normalization rules, and security recommendations.
+See [docs/BACKEND-API.md](docs/BACKEND-API.md) for the complete JSON contract, authentication headers, and URL normalization rules.
+
+### Minimal Working Reference Server (Zero Dependencies)
+Want to try the full backend integration locally in 30 seconds or use it as a starting template? A single-file Node.js reference server lives in [`examples/minimal-backend/`](examples/minimal-backend/):
+
+```bash
+BACKEND_TOKEN=my-local-token node examples/minimal-backend/server.mjs
+```
+
+Then connect `http://127.0.0.1:8787` + `my-local-token` under **Setup → Optional Backend (HTTP API)** and edit [`examples/minimal-backend/data.json`](examples/minimal-backend/data.json) for your own domain.
 
 ---
 
@@ -109,6 +118,8 @@ packages/
   core/        # Pure TypeScript engine: URL normalization, GTM parser/evaluator,
                # simulation & risk assessment, redirect rule generator, demo fixtures
   extension/   # Chrome MV3 extension (React + Vite + TypeScript)
+examples/
+  minimal-backend/  # Zero-dependency Node.js reference server for url-lookup/v1
 demo-site/     # Minimal static sample pages (/service/, /werkstatt/)
 docs/          # Backend HTTP contract specification
 ```
