@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "FW URL Lookup",
-  "version": "0.1.0",
-  "description": "On-page SEO check, reverse URL dependencies (GSC, Ads, GTM, Sitemap) and URL move/delete simulation in Chrome Side Panel.",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "version": "0.1.1",
+  "description": "__MSG_extDescription__",
   "permissions": [
     "sidePanel",
     "storage",
@@ -17,7 +18,7 @@
     "https://*/*"
   ],
   "action": {
-    "default_title": "Open FW URL Lookup",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

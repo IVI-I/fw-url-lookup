@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "FW URL Lookup: SEO & Redirect Inspector",
+    "description": "Extension display name in English"
+  },
+  "extDescription": {
+    "message": "On-page SEO, AI crawler check, HTTP headers, and 301 move simulation in Chrome Side Panel.",
+    "description": "Extension short description in English"
+  },
+  "actionTitle": {
+    "message": "Open FW URL Lookup",
+    "description": "Toolbar icon tooltip in English"
+  }
+}

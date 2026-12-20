@@ -995,7 +995,7 @@ export function App() {
             </section>
 
             <footer className="muted" style={{ textAlign: 'center', padding: '4px 0 8px' }}>
-              FW URL Lookup v0.1.0 ·{' '}
+              FW URL Lookup v0.1.1 ·{' '}
               <a
                 className="item-ext-link"
                 href="https://matthiashuber.com/"
